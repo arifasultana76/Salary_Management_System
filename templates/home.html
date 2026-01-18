@@ -1,0 +1,66 @@
+{% extends 'master/base.html' %}
+
+    
+{% block content %}
+
+        
+<h1> Course Table</h1>
+<table>
+<form action ="" method="get">
+<div class="custom-select" style="width:200px;">
+  <select name="status" id="format">
+    <option selected disabled>Choose a course:</option>
+    <option value="Pending" {% if data == 'Pending' %}selected{% endif %} >Pending</option>
+    <option value="Ongoing" {% if data == 'Ongoing' %}selected{% endif %} >Ongoing</option>
+    <option value="completed" {% if data == 'completed' %}selected{% endif %} >Completed</option>
+ 
+
+</select>
+<button type="submit">filter</button>
+</form>
+
+</div>
+</table>
+<h2>All Course Table</h2>
+
+<table>
+  <tr>
+    <th>Project Name</th>
+    <th>Description</th>
+    <th>Status</th>
+    <th>Deadline</th>
+  </tr>
+  
+  {% for o in all_data %}
+    <tr>
+        <td>{{o.project_name}}</td>
+        <td>{{o.description}}</td>
+        <td>{{o.status}}</td>
+        <td>{{o.deadline}}</td>
+
+  {% endfor %}
+    </table>
+
+  <h2>Filter Course Table</h2>
+
+<table>
+  <tr>
+    <th>Project Name</th>
+    <th>Description</th>
+    <th>Status</th>
+    <th>Deadline</th>
+  </tr>
+  {% for o in product %}
+    <tr>
+        <td>{{o.project_name}}</td>
+        <td>{{o.description}}</td>
+        <td>{{o.status}}</td>
+        <td>{{o.deadline}}</td>
+
+  {% endfor %}
+    </tr>
+ 
+</table>
+{% endblock content %}
+
+    
